@@ -12,7 +12,7 @@ SQL = (
 )
 out = subprocess.run(
     ["npx", "wrangler", "d1", "execute", "command-center", "--remote", "--yes", "--json", "--command", SQL],
-    capture_output=True, text=True, cwd="/Users/robbiebutt/Desktop/engageengine-sprint")
+    capture_output=True, text=True, cwd="/Users/robbiebutt/code/engageengine-sprint")
 txt = out.stdout[out.stdout.index("["):]
 rows = json.loads(txt)[0]["results"]
 act = open(os.path.expanduser(

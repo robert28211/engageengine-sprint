@@ -471,8 +471,8 @@ async function handleLogDelete(request, env, logId) {
 __name(handleLogDelete, "handleLogDelete");
 // 2026-10-19 kill-switch: every shared key may have an _AARON twin. Robbie's key and
 // Aaron's key are both valid; deleting the _AARON secret revokes Aaron alone.
-function keyOk(given, primary, aaron) {
-  return !!given && ((!!primary && given === primary) || (!!aaron && given === aaron));
+function keyOk(given, primary, ...twins) {
+  return !!given && ((!!primary && given === primary) || twins.some((t) => !!t && given === t));
 }
 async function handleTemplatesList(request, env) {
   const templates = await env.DB.prepare(`SELECT * FROM sprint_templates ORDER BY sort_order, name`).all();
@@ -1861,7 +1861,7 @@ var worker_default = {
             continue;
           if (!route.public) {
             const authed2 = await authMiddleware(request, env);
-            const readOk = route.readKey && request.method === "GET" && keyOk(request.headers.get("x-read-key"), env.SERVICES_READ_KEY, env.SERVICES_READ_KEY_AARON);
+            const readOk = route.readKey && request.method === "GET" && keyOk(request.headers.get("x-read-key"), env.SERVICES_READ_KEY, env.SERVICES_READ_KEY_AARON, env.SERVICES_READ_KEY_GEORGE);
             if (!authed2 && !readOk)
               return json({ error: "Unauthorized" }, 401);
           }

@@ -15,7 +15,7 @@ CASES = {
 bad = 0
 for name, sql in CASES.items():
     r = subprocess.run(["npx", "wrangler", "d1", "execute", "command-center", "--remote", "--yes", "--command", sql],
-                       capture_output=True, text=True, cwd="/Users/robbiebutt/Desktop/engageengine-sprint")
+                       capture_output=True, text=True, cwd="/Users/robbiebutt/code/engageengine-sprint")
     out = r.stdout + r.stderr
     refused = ("constraint" in out.lower()) or ("SQLITE" in out)
     bad += 0 if refused else 1

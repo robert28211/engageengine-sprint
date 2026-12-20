@@ -160,6 +160,7 @@ var ROUTES = [
   { method: "POST", re: /^\/api\/activity\/([0-9]+)\/outcome$/, handler: (r, e, m) => handleActivityOutcome(r, e, m[1]) },
   // Services & Maintenance
   { method: "GET", re: /^\/api\/services$/, handler: handleServicesList, readKey: true },
+  { method: "GET", re: /^\/api\/roster$/, handler: handleHarnessRoster, readKey: true },
   // Client Access Board — services wanted vs platform ids pinned (session gated)
   { method: "GET", re: /^\/api\/access$/, handler: handleAccessBoard, readKey: true },
   { method: "PATCH", re: /^\/api\/services\/([^/]+)\/([^/]+)$/, handler: (r, e, m) => handleServiceUpdate(r, e, m[1], m[2]) },
@@ -2130,6 +2131,27 @@ async function handleServicesList(request, env) {
   return json(result);
 }
 __name(handleServicesList, "handleServicesList");
+// Read-key roster for the Python harnesses (_lib/ee_roster.py). Same two
+// queries ee_roster.fetch() ran through `wrangler d1 execute`, so the harnesses
+// no longer depend on a wrangler login that expires.
+async function handleHarnessRoster(request, env) {
+  const rows = await env.DB.prepare(
+    `SELECT s.id, s.name, s.status, s.archived, s.domain,
+            p.gads_cid, p.gads_direct, p.meta_aid, p.ga4_pid, p.clarity_pid,
+            p.gbp_locations, p.lsa_accounts, p.al_id, p.pixel_file_id,
+            p.pixel_type, p.vertical, p.contact_email, p.greeting, p.weekly_email,
+            p.legacy_key, p.data_keys
+     FROM sprint_clients s
+     LEFT JOIN client_platform_ids p ON p.client_id = s.id
+     WHERE s.archived = 0 AND s.status = 'Active'
+     ORDER BY s.name`
+  ).all();
+  const svc = await env.DB.prepare(
+    `SELECT client_id, service, status FROM client_services`
+  ).all();
+  return json({ rows: rows.results, services: svc.results });
+}
+__name(handleHarnessRoster, "handleHarnessRoster");
 async function handleServiceUpdate(request, env, clientId, service) {
   const body = await request.json().catch(() => ({}));
   const status = body.status || "none";

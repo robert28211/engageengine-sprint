@@ -7209,7 +7209,7 @@ __name(handleAgentsFeed, "handleAgentsFeed");
 // ── MP Scoreboard: Marketing Performance's OWN client acquisition (2026-11-24) ──
 // Weekly counts per channel, entered by hand. Every number is events that happened in
 // that week (Mon-Sun). Booked = a call on the calendar, never a bare form submission.
-const MP_CHANNELS = ["Email", "LinkedIn", "Facebook/Instagram ad", "YouTube", "Google search", "Referral", "Other", "Unknown"];
+const MP_CHANNELS = ["Email", "Newsletter", "LinkedIn", "Facebook/Instagram ad", "YouTube", "Google search", "Referral", "Other", "Unknown"];
 const MP_METRICS = ["booked", "held", "proposal_sent", "signed"];
 const MP_PLAN = {
   start_week: "2026-11-23",

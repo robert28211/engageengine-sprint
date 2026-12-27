@@ -9,5 +9,10 @@ database_id = "13f98f2a-574d-495c-acd7-4f8900acd036"
 
 # Daily run: Gmail poll + Routine engine (reaper, then generation). Was set only in the
 # Cloudflare dashboard until 2026-11-12; pinned here so a deploy can't drift it.
+# "paused" stops the daily automatic Routine generation and its cleanup (2026-12-27).
+# Existing tasks and history are untouched. Set to "on" and deploy to resume.
+[vars]
+ROUTINE_GENERATION = "paused"
+
 [triggers]
 crons = ["0 10 * * *"]

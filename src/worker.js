@@ -1826,7 +1826,14 @@ var worker_default = {
       try {
         const today = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
         const st = await env.DB.prepare("SELECT v FROM routine_state WHERE k='last_gen_date'").first().catch(() => null);
-        if (!st || st.v !== today) {
+        if (env.ROUTINE_GENERATION === "paused") {
+          // 2026-12-27 (Robbie): automatic generation is paused until Routine's scope and volume are
+          // redesigned. The reaper is skipped too, because it deletes unfinished tasks and nothing may
+          // be deleted while paused. The heartbeat is still written so the pause does not read as a
+          // dead pipeline. Manual Generate and Graduate are unaffected. Resume: set
+          // ROUTINE_GENERATION to "on" in wrangler.toml and deploy.
+          await writeRoutineHeartbeat(env, null, JSON.stringify({ paused: true }));
+        } else if (!st || st.v !== today) {
           const reaped = await reapSupersededRoutineTasks(env);
           const gen = await generateRoutineJobs(env, {});
           await env.DB.prepare("INSERT INTO routine_state (k, v) VALUES ('last_gen_date', ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(today).run();

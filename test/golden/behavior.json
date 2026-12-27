@@ -1,0 +1,541 @@
+{
+ "page": {
+  "signed_out": {
+   "status": 200,
+   "type": "text/html; charset=utf-8",
+   "length": 260198,
+   "sha256": "9da9084325f510b76953766cd9a12065e1d3429b4619b3861b073d5205200ca9"
+  },
+  "signed_in": {
+   "status": 200,
+   "type": "text/html; charset=utf-8",
+   "length": 260184,
+   "sha256": "ed23b28178660e4f5e349dcf7768c0cbef1acb1785ef84c50073b16c267faf44"
+  }
+ },
+ "routes": [
+  {
+   "method": "POST",
+   "path": "/api/auth/login",
+   "signed_out": 401,
+   "signed_in": 401
+  },
+  {
+   "method": "GET",
+   "path": "/api/dashboard",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/clients",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/clients",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "GET",
+   "path": "/api/clients/x1",
+   "signed_out": 401,
+   "signed_in": 404
+  },
+  {
+   "method": "PUT",
+   "path": "/api/clients/x1",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "POST",
+   "path": "/api/clients/x1/archive",
+   "signed_out": 401,
+   "signed_in": 404
+  },
+  {
+   "method": "PUT",
+   "path": "/api/clients/x1/notes",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/team",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/team",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/team/x1",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/team/x1",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/logs",
+   "signed_out": 401,
+   "signed_in": 500
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/logs/x1",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/templates",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/jobs",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/jobs/x1/complete",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/jobs/x1/reopen",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/jobs/x1/assign",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "PUT",
+   "path": "/api/jobs/x1",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "PUT",
+   "path": "/api/tasks/x1",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/tasks/x1",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/x1/complete",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/x1/reopen",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/x1/block",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/x1/unblock",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/sprint/x1",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/sprint/toggle",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/sprint/activate",
+   "signed_out": 401,
+   "signed_in": 404
+  },
+  {
+   "method": "POST",
+   "path": "/api/sprint/deactivate",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "POST",
+   "path": "/api/routine/generate",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/routine/status",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/routine/board",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/routine/job/x1/tasks",
+   "signed_out": 401,
+   "signed_in": 404
+  },
+  {
+   "method": "POST",
+   "path": "/api/routine/client/x1/toggle",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/gmail/auth",
+   "signed_out": 401,
+   "signed_in": 500
+  },
+  {
+   "method": "GET",
+   "path": "/api/gmail/callback",
+   "signed_out": 302,
+   "signed_in": 302
+  },
+  {
+   "method": "GET",
+   "path": "/api/gmail/status",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/gmail/poll",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/intake",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/intake/upload",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "POST",
+   "path": "/api/intake/chat",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "POST",
+   "path": "/api/intake/x1/confirm",
+   "signed_out": 401,
+   "signed_in": 404
+  },
+  {
+   "method": "POST",
+   "path": "/api/intake/x1/dismiss",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/intake/x1/save-as-note",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "POST",
+   "path": "/api/intake/bulk-dismiss",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "POST",
+   "path": "/api/assistant",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "GET",
+   "path": "/api/allwork",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/portal/7/data",
+   "signed_out": 403,
+   "signed_in": 403
+  },
+  {
+   "method": "GET",
+   "path": "/api/clients/x1/portal-token",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/clients/x1/portal-token",
+   "signed_out": 401,
+   "signed_in": 404
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/clients/x1/portal-token",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/internal/push-ad-data",
+   "signed_out": 403,
+   "signed_in": 403
+  },
+  {
+   "method": "GET",
+   "path": "/api/internal/audit/clients",
+   "signed_out": 403,
+   "signed_in": 403
+  },
+  {
+   "method": "GET",
+   "path": "/api/internal/audit/x1/latest",
+   "signed_out": 403,
+   "signed_in": 403
+  },
+  {
+   "method": "POST",
+   "path": "/api/internal/audit/x1",
+   "signed_out": 403,
+   "signed_in": 403
+  },
+  {
+   "method": "GET",
+   "path": "/api/internal/roster",
+   "signed_out": 403,
+   "signed_in": 403
+  },
+  {
+   "method": "POST",
+   "path": "/api/internal/activity",
+   "signed_out": 401,
+   "signed_in": 401
+  },
+  {
+   "method": "GET",
+   "path": "/api/clients/x1/activity",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/clients/x1/change",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "GET",
+   "path": "/api/activity",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/agents",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/mp-scoreboard",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/mp-scoreboard",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "GET",
+   "path": "/api/activity/due",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/activity/7/outcome",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "GET",
+   "path": "/api/services",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/roster",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/access",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/services/x1/x1",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/maintenance",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/maintenance/wp/x1",
+   "signed_out": 401,
+   "signed_in": 404
+  },
+  {
+   "method": "GET",
+   "path": "/api/maintenance/seo/x1",
+   "signed_out": 401,
+   "signed_in": 404
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/clients/x1/maintenance",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/clients/x1/domain",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/client-health",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/verdicts",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "POST",
+   "path": "/api/verdicts/approve-client",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "POST",
+   "path": "/api/verdicts/7/approve",
+   "signed_out": 401,
+   "signed_in": 404
+  },
+  {
+   "method": "POST",
+   "path": "/api/internal/verdicts/propose",
+   "signed_out": 401,
+   "signed_in": 401
+  },
+  {
+   "method": "GET",
+   "path": "/api/internal/verdicts/state",
+   "signed_out": 401,
+   "signed_in": 401
+  },
+  {
+   "method": "POST",
+   "path": "/api/warning-signs",
+   "signed_out": 401,
+   "signed_in": 400
+  },
+  {
+   "method": "GET",
+   "path": "/api/scorecard",
+   "signed_out": 401,
+   "signed_in": 200
+  },
+  {
+   "method": "GET",
+   "path": "/api/verdicts/prep/x1",
+   "signed_out": 401,
+   "signed_in": 404
+  },
+  {
+   "method": "POST",
+   "path": "/api/warning-signs/7/resolve",
+   "signed_out": 401,
+   "signed_in": 404
+  }
+ ],
+ "other": {
+  "GET /api/no-such-route": 404,
+  "OPTIONS /api/clients": 204,
+  "GET /portal/no-such-token": 404,
+  "GET /audit/x": 302,
+  "GET /anything/else": 200
+ }
+}

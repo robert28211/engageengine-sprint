@@ -11,7 +11,8 @@ for t in sprint_clients client_services client_platform_ids sprint_templates spr
 done
 # Applies cleanly on a pre-2026-11-12 schema; on a current one the ALTER fails and is ignored.
 npx wrangler d1 execute command-center --local --persist-to "$W/d1/v3" --file db/2026-11-12_lifecycle.sql >/dev/null 2>&1 || true
-cp src/worker.js "$W/w.mjs"
+# The worker is split across files in src/. Copy them all so the test copy's imports still resolve.
+cp src/*.js "$W/" && mv "$W/worker.js" "$W/w.mjs"
 echo 'export { generateRoutineJobs as G, reapSupersededRoutineTasks as R, handleRoutineBoard as B, handleClientArchive as A, handleActivityIngest as I, handleSprintDeactivate as D, handleRoster as RO };' >> "$W/w.mjs"
 node test/lifecycle-rehearsal.mjs "$W" 2>&1 | grep -E '^(PASS|FAIL|would_create)|Error'
 rm -rf "$W"

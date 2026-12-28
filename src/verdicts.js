@@ -56,12 +56,23 @@ export async function activeServicesFor(env, clientIds) {
   return out;
 }
 __name(activeServicesFor, "activeServicesFor");
-export async function notifyRobbie(env, text) {
+// Shared alert format (ee-notify ALERTS.md): optional severity, event and run_id ride along
+// with the message. The text is sent exactly as before. Missing or non-text fields are left out.
+export function alertFields(meta) {
+  const out = {};
+  for (const k of ["severity", "event", "run_id"]) {
+    const v = meta && meta[k];
+    if (typeof v === "string" && v.trim()) out[k] = v.trim();
+  }
+  return out;
+}
+__name(alertFields, "alertFields");
+export async function notifyRobbie(env, text, meta) {
   if (!env.NOTIFY_KEY) return false;
   try {
     const r = await fetch("https://ee-notify.robertlbutt.workers.dev/send", { method: "POST",
       headers: { "Content-Type": "application/json", "x-notify-key": env.NOTIFY_KEY, "User-Agent": "engageengine-sprint" },
-      body: JSON.stringify({ text: String(text).slice(0, 3e3), source: "sprint-verdicts" }) });
+      body: JSON.stringify({ text: String(text).slice(0, 3e3), source: "sprint-verdicts", ...alertFields(meta) }) });
     return r.ok;
   } catch { return false; }
 }
@@ -130,7 +141,8 @@ export async function evaluateWarnings(env, clientId) {
   const head = open.length >= 2
     ? `WARNING: ${client.name} has ${open.length} warning signs in 60 days. Call the decision-maker within a week (task added in the Tracker).`
     : `Warning sign: ${client.name}.`;
-  res.notified = await notifyRobbie(env, `${head}\n${lines}\nsprint.engageengine.cc → Verdicts`);
+  res.notified = await notifyRobbie(env, `${head}\n${lines}\nsprint.engageengine.cc → Verdicts`,
+    { severity: open.length >= 2 ? "critical" : "warning", event: "needs_decision", run_id: `sprint-warning-${clientId}-${new Date().toISOString().slice(0, 10)}` });
   if (res.notified) {
     const ph = fresh.map(() => "?").join(",");
     await env.DB.prepare(`UPDATE client_warning_signs SET notified_at = datetime('now') WHERE id IN (${ph})`).bind(...fresh.map((s) => s.id)).run();

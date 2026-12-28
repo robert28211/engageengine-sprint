@@ -114,3 +114,7 @@ test/run-lifecycle-rehearsal.sh
 4. The GitHub workflow `email-scan.yml` posts to `/api/email-logs`, which is not a route.
 5. `node_modules` is tracked in git.
 6. Warning-sign alerts call the relay by its public address from inside the same Cloudflare account, which may fail; whether they have ever arrived is unverified.
+
+## Database baseline
+
+`schema/baseline-2026-12-28.sql` is the definition of every table this tool owns in the shared database, exactly as it was live on 2026-12-28. It is a reference, not a migration: do not apply it to production. The full ownership map is in the vault under Projects ("Tools Simplification — Shared Database Ownership Map 2026-12-28").

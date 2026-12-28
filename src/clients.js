@@ -200,7 +200,7 @@ export async function handleClientArchive(request, env, clientId) {
     stmts.push(env.DB.prepare("INSERT INTO sprint_jobs (id, client_id, name, status, assigned_to, due_date, created_at, updated_at) VALUES (?, ?, ?, 'Active', '', date('now','+7 days'), date('now'), date('now'))").bind(offboardJob, owner, "P4 · Offboarding — " + c.name));
     for (const t of p4) stmts.push(env.DB.prepare("INSERT INTO sprint_tasks (id, job_id, client_id, task_id, notes, status, assigned_to, due_date, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'Not Started', ?, date('now','+7 days'), date('now'), date('now'))").bind(genId("task"), offboardJob, owner, `tmpl-${t.id}`, c.name + ": " + t.notes, t.assigned_to_role || ""));
   }
-  stmts.push(env.DB.prepare("INSERT INTO client_activity (client_id, client_name, tool, kind, summary, created_at) VALUES (?, ?, 'lifecycle', 'offboarded', ?, CURRENT_TIMESTAMP)").bind(clientId, c.name, "Archived in the Sprint Tracker: services cancelled, off the Routine, P4 Offboarding job opened"));
+  stmts.push(env.DB.prepare("INSERT INTO client_activity (client_id, client_name, tool, kind, summary, created_at) VALUES (?, ?, 'lifecycle', 'offboarded', ?, CURRENT_TIMESTAMP)").bind(clientId, c.name, "Archived in Client Operations: services cancelled, off the Routine, P4 Offboarding job opened"));
   await env.DB.batch(stmts);
   return json({ success: true, offboard_job_id: offboardJob });
 }

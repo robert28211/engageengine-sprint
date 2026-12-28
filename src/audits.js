@@ -298,7 +298,7 @@ h1{font-size:22px;margin-bottom:4px}
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="/">&larr; Back to Sprint Tracker</a>
+<a class="back" href="/">&larr; Back to Client Operations</a>
 <h1>Ads Audit — ${escAudit(row.client_name || row.client_id)}</h1>
 <div class="sub">Run ${escAudit(row.id)} &middot; ${escAudit(row.run_at)}</div>
 <div class="overall"><div class="score">${escAudit(row.overall_score)}<span>/100 overall</span></div></div>

@@ -7,7 +7,7 @@ export function getHTML(authed) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EngageEngine Sprint Tracker</title>
+<title>EngageEngine Client Operations</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Saira:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#05090d;--surface:#0a141b;--surface2:#0e1c25;--border:rgba(77,216,255,.30);--text:#d9e8f0;--text-dim:#8aa2b0;--text-muted:#8aa2b0;--accent:#4dd8ff;--accent-glow:rgba(77,216,255,.09);--green:#58e0a0;--green-bg:rgba(88,224,160,.10);--amber:#ffb020;--amber-bg:rgba(255,176,32,.10);--red:#ff6b5e;--red-bg:rgba(255,107,94,.10);--snackbar-bg:#0a141b}
@@ -690,7 +690,7 @@ button[data-action="loop-outcome"][data-val="missed"]{color:var(--red)!important
 <div id="loginScreen" class="${authed ? "hidden" : ""}">
 <div class="login-bg">
 <div class="login-card">
-  <h1>Engage<span>Engine</span> Sprint</h1>
+  <h1>Engage<span>Engine</span> Client Operations</h1>
   <div class="sub">Agency ops command center</div>
   <div class="login-field">
     <label for="pwInput">Password</label>
@@ -708,7 +708,7 @@ button[data-action="loop-outcome"][data-val="missed"]{color:var(--red)!important
 <div class="header">
   <div class="header-left">
     <div class="nav-back" id="navBack" data-action="nav-back">&#8592; Back</div>
-    <h1>Engage<span>Engine</span> Sprint</h1>
+    <h1>Engage<span>Engine</span> Client Operations</h1>
     <div class="mode-tabs">
       <button class="mode-tab active" id="modeJobBtn" data-action="mode-jobs">Jobs</button>
       <button class="mode-tab" id="modeSprintBtn" data-action="mode-sprint">30-Day Sprint</button>

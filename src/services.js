@@ -15,13 +15,15 @@ export const ACCESS_PINS = [
   { service: "meta",        col: "meta_aid",      label: "Meta",           how: "/client-connect (ad account list) — client must grant partner access in Business Manager first" },
   { service: "clarity",     col: "clarity_pid",   label: "Clarity",        how: "hand-entered: project id from the Clarity dashboard + per-client token via clarity_token.py" },
   { service: "audiencelab", col: "al_id",         label: "Intent data",    how: "/client-connect (audience list) — audience must exist in AudienceLab first" },
-  { service: "pixel",       col: "pixel_file_id", label: "Pixel",          how: "/client-connect (shared pixel-sheets folder) — pixel sheet must exist first" }
+  // alt: a pixel read straight from the AudienceLab API (no sheet) counts as pinned too. Those
+  // clients must keep pixel_file_id EMPTY, or weekly-emails switches them to the sheet path. (2026-12-31)
+  { service: "pixel",       col: "pixel_file_id", alt: "al_pixel_uuid", label: "Pixel", how: "/client-connect (shared pixel-sheets folder), or for a pixel read straight from AudienceLab save its pixel id in al_pixel_uuid" }
 ];
 export const WANTED_STATUSES = /* @__PURE__ */ new Set(["active", "pending", "paused"]);
 export async function accessRows(env, onlyClientId) {
   const where = onlyClientId ? "WHERE c.archived=0 AND c.id=?" : "WHERE c.archived=0";
   const q = env.DB.prepare(`SELECT c.id, c.name, c.has_sprint, c.on_routine, c.vendasta_account_id, c.domain,
-      p.gads_cid, p.ga4_pid, p.gbp_locations, p.meta_aid, p.clarity_pid, p.al_id, p.pixel_file_id, p.contact_email, p.updated_at AS pins_updated
+      p.gads_cid, p.ga4_pid, p.gbp_locations, p.meta_aid, p.clarity_pid, p.al_id, p.pixel_file_id, p.al_pixel_uuid, p.contact_email, p.updated_at AS pins_updated
      FROM sprint_clients c LEFT JOIN client_platform_ids p ON p.client_id=c.id ${where} ORDER BY c.name`);
   const clients = (await (onlyClientId ? q.bind(onlyClientId) : q).all()).results;
   const svcQ = env.DB.prepare(onlyClientId ? "SELECT client_id, service, status FROM client_services WHERE client_id=?" : "SELECT client_id, service, status FROM client_services");
@@ -37,6 +39,7 @@ export async function accessRows(env, onlyClientId) {
       const wanted = WANTED_STATUSES.has(status);
       let raw = c[pin.col];
       if (pin.col === "gbp_locations") { try { const arr = JSON.parse(raw || "[]"); raw = Array.isArray(arr) && arr.length ? arr.join(", ") : ""; } catch (e) { raw = raw || ""; } }
+      if (pin.alt && !(raw && String(raw).trim())) raw = c[pin.alt];
       const pinned = !!(raw && String(raw).trim());
       platforms[pin.service] = { label: pin.label, status, wanted, pinned, id: pinned ? String(raw) : "", how: pin.how };
       if (wanted && !pinned) missing.push(pin.label);
